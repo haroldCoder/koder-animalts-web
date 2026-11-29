@@ -150,7 +150,7 @@ export const GalleryImagesSection = ({
                     <p className="text-xs text-muted-foreground">
                         Aún no has agregado fotos a la galería.
                     </p>
-                    <div className="flex items-center gap-2 pt-1">
+                    <div className="flex flex-col lg:flex-row items-center gap-2 pt-1">
                         <Button
                             type="button"
                             variant="outline"
