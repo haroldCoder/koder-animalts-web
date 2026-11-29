@@ -65,7 +65,7 @@ export const SearchPet = () => {
                                         className={`flex ${petsData.length > 3 ? 'justify-start' : 'justify-center'} gap-4 mt-10 overflow-x-auto pb-4 snap-x scroll-smooth [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-border-1 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-400`}
                                     >
                                         {petsData.map((pet: PetEntity) => (
-                                            <div key={pet.id} className="min-w-[300px] snap-start">
+                                            <div key={pet.id} className="lg:min-w-[300px] min-w-full snap-start">
                                                 <PetCard pet={pet} />
                                             </div>
                                         ))}
