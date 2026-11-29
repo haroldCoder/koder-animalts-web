@@ -1,4 +1,3 @@
-import { useRef, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Upload,
@@ -10,6 +9,7 @@ import {
 } from 'lucide-react';
 import { CameraCaptureDialog } from '@/common/presentation/components/camera-capture-dialog';
 import { formatFileSize } from '@/common/utils';
+import { useCamera } from '@/common/presentation/hooks';
 
 export interface SignupImageFieldProps {
     value: File | null;
@@ -22,50 +22,21 @@ export const SignupImageField = ({
     onChange,
     error,
 }: SignupImageFieldProps) => {
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-    const [isCameraOpen, setIsCameraOpen] = useState<boolean>(false);
-    const [isDragging, setIsDragging] = useState<boolean>(false);
-
-    // Sync preview URL
-    useEffect(() => {
-        if (value) {
-            const url = URL.createObjectURL(value);
-            setPreviewUrl(url);
-            return () => URL.revokeObjectURL(url);
-        } else {
-            setPreviewUrl(null);
-        }
-    }, [value]);
-
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file) {
-            onChange(file);
-        }
-    };
-
-    const handleDrop = (e: React.DragEvent) => {
-        e.preventDefault();
-        setIsDragging(false);
-        const file = e.dataTransfer.files?.[0];
-        if (file) {
-            onChange(file);
-        }
-    };
-
-    const handleRemove = () => {
-        if (fileInputRef.current) {
-            fileInputRef.current.value = '';
-        }
-        onChange(null);
-    };
-
-    const handleCameraCapture = (file: File) => {
-        onChange(file);
-    };
-
-    const hasImage = Boolean(value && previewUrl);
+    const {
+        fileInputRef,
+        previewUrl,
+        hasImage,
+        isCameraOpen,
+        setIsCameraOpen,
+        isDragging,
+        handleFileChange,
+        handleCameraCapture,
+        handleDragOver,
+        handleDragLeave,
+        handleDrop,
+        handleRemove,
+        openFilePicker,
+    } = useCamera({ value, onChange });
 
     return (
         <div className="space-y-2">
@@ -111,7 +82,7 @@ export const SignupImageField = ({
                         </div>
                     </div>
 
-                    <div className="flex-1 space-y-0.5 text-center sm:text-left min-w-0">
+                    <div className="flex-1 space-y-2.5 text-center sm:text-left min-w-0">
                         <p className="text-sm font-semibold text-foreground truncate">
                             {value.name}
                         </p>
@@ -123,13 +94,13 @@ export const SignupImageField = ({
                         </span>
                     </div>
 
-                    <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
+                    <div className="flex flex-col gap-4 w-full sm:w-auto">
                         <Button
                             type="button"
                             variant="outline"
                             size="sm"
                             onClick={() => setIsCameraOpen(true)}
-                            className="gap-1.5 flex-1 sm:flex-none text-xs h-8 border-orange-200 dark:border-orange-800 hover:bg-orange-50 dark:hover:bg-orange-950/30"
+                            className="gap-1.5 flex-1 py-3 lg:py-2 sm:flex-none text-xs h-8 border-orange-200 dark:border-orange-800 hover:bg-orange-50 dark:hover:bg-orange-950/30"
                         >
                             <Camera className="size-3.5 text-orange-500" />
                             Tomar con cámara
@@ -138,8 +109,8 @@ export const SignupImageField = ({
                             type="button"
                             variant="outline"
                             size="sm"
-                            onClick={() => fileInputRef.current?.click()}
-                            className="gap-1.5 flex-1 sm:flex-none text-xs h-8"
+                            onClick={openFilePicker}
+                            className="gap-1.5 flex-1 py-3 lg:py-2 sm:flex-none text-xs h-8"
                         >
                             <Upload className="size-3.5" />
                             Cambiar archivo
@@ -149,7 +120,7 @@ export const SignupImageField = ({
                             variant="ghost"
                             size="sm"
                             onClick={handleRemove}
-                            className="gap-1.5 text-xs h-8 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 flex-1 sm:flex-none"
+                            className="gap-1.5 text-xs py-3 lg:py-2 h-8 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 hover:text-red-600 flex-1 sm:flex-none"
                         >
                             <Trash2 className="size-3.5" />
                             Eliminar
@@ -161,16 +132,13 @@ export const SignupImageField = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* Option A: Upload from device */}
                     <div
-                        onClick={() => fileInputRef.current?.click()}
-                        onDragOver={(e) => {
-                            e.preventDefault();
-                            setIsDragging(true);
-                        }}
-                        onDragLeave={() => setIsDragging(false)}
+                        onClick={openFilePicker}
+                        onDragOver={handleDragOver}
+                        onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
                         className={`group relative flex flex-col items-center justify-center p-5 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center focus-within:ring-2 focus-within:ring-orange-500 ${isDragging
-                                ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/20 scale-[1.01]'
-                                : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 hover:border-orange-400 hover:bg-orange-50/30 dark:hover:bg-orange-950/10'
+                            ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/20 scale-[1.01]'
+                            : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 hover:border-orange-400 hover:bg-orange-50/30 dark:hover:bg-orange-950/10'
                             } ${error ? 'border-red-400 bg-red-50/50 dark:bg-red-950/10' : ''}`}
                     >
                         <div className="p-2.5 bg-orange-100 dark:bg-orange-950/50 text-orange-500 rounded-full mb-2 group-hover:scale-110 transition-transform">

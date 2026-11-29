@@ -1,4 +1,3 @@
-import { useRef, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Dog,
@@ -9,6 +8,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { formatFileSize } from '@/common/utils';
+import { useCamera } from '@/common/presentation/hooks';
 
 export interface ProfileImageSectionProps {
     imageFile?: FileList;
@@ -25,34 +25,18 @@ export const ProfileImageSection = ({
     onRemove,
     onOpenCamera,
 }: ProfileImageSectionProps) => {
-    const fileInputRef = useRef<HTMLInputElement | null>(null);
-    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
-    // Synchronize preview URL with selected file
-    useEffect(() => {
-        if (imageFile && imageFile.length > 0) {
-            const url = URL.createObjectURL(imageFile[0]);
-            setPreviewUrl(url);
-            return () => URL.revokeObjectURL(url);
-        } else {
-            setPreviewUrl(null);
-        }
-    }, [imageFile]);
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files.length > 0) {
-            onSelectFile(e.target.files);
-        }
-    };
-
-    const handleRemoveClick = () => {
-        if (fileInputRef.current) {
-            fileInputRef.current.value = '';
-        }
-        onRemove();
-    };
-
-    const hasImage = Boolean(imageFile && imageFile.length > 0 && previewUrl);
+    const {
+        fileInputRef,
+        previewUrl,
+        hasImage,
+        handleFileChange,
+        handleRemove,
+        openFilePicker,
+    } = useCamera({
+        value: imageFile,
+        onSelectFiles: onSelectFile,
+        onRemove,
+    });
 
     return (
         <div className="space-y-3">
@@ -72,7 +56,7 @@ export const ProfileImageSection = ({
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                onChange={handleInputChange}
+                onChange={handleFileChange}
                 className="sr-only"
             />
 
@@ -117,7 +101,7 @@ export const ProfileImageSection = ({
                             type="button"
                             variant="outline"
                             size="sm"
-                            onClick={() => fileInputRef.current?.click()}
+                            onClick={openFilePicker}
                             className="gap-1.5 flex-1 sm:flex-none text-xs"
                         >
                             <Upload className="size-3.5" />
@@ -127,7 +111,7 @@ export const ProfileImageSection = ({
                             type="button"
                             variant="ghost"
                             size="sm"
-                            onClick={handleRemoveClick}
+                            onClick={handleRemove}
                             className="gap-1.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive flex-1 sm:flex-none"
                         >
                             <Trash2 className="size-3.5" />
@@ -139,7 +123,7 @@ export const ProfileImageSection = ({
                 /* Dual Action Selector */
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div
-                        onClick={() => fileInputRef.current?.click()}
+                        onClick={openFilePicker}
                         className="group relative flex flex-col items-center justify-center p-6 border-2 border-dashed border-border rounded-xl cursor-pointer bg-muted/20 hover:bg-muted/50 hover:border-primary/50 transition-all text-center focus-within:ring-2 focus-within:ring-primary"
                     >
                         <div className="p-3 bg-primary/10 text-primary rounded-full mb-3 group-hover:scale-110 transition-transform">

@@ -1,7 +1,7 @@
 import { useAuth } from "@/common/hooks"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useGetPetsByOwnerUserId } from "../../application/queries";
-import { CardMainPet } from "../components";
+import { CardMainPet, OwnerPetsEmpty } from "../components";
 import { Error, Loading } from "@/common/presentation/components";
 import { Button } from "@/components/ui/button";
 import { PawPrint } from "lucide-react";
@@ -49,13 +49,17 @@ export const OwnerPetsView = () => {
                     </Button>
                 </Link>
             </div>
-            <ScrollArea className="border rounded-xl">
-                <div className="grid grid-cols-1 max-lg:pb-24 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
-                    {data?.map((pet) => (
-                        <CardMainPet clinicOptions={clinicOptions} isLoadingClinics={isLoadingClinics} key={pet.id} pet={pet} />
-                    ))}
-                </div>
-            </ScrollArea>
+            {!data || data.length === 0 ? (
+                <OwnerPetsEmpty />
+            ) : (
+                <ScrollArea className="border rounded-xl">
+                    <div className="grid grid-cols-1 max-lg:pb-24 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
+                        {data.map((pet) => (
+                            <CardMainPet clinicOptions={clinicOptions} isLoadingClinics={isLoadingClinics} key={pet.id} pet={pet} />
+                        ))}
+                    </div>
+                </ScrollArea>
+            )}
 
         </div>
     )
