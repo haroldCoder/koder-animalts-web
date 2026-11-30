@@ -98,7 +98,7 @@ export const PetSelector = ({
     );
 
     return (
-        <div className="space-y-2">
+        <div className="space-y-2 w-full">
             <label className="text-sm font-medium flex items-center gap-1.5">
                 {label} {required && <span className="text-destructive">*</span>}
             </label>
