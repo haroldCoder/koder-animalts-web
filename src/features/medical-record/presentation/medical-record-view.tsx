@@ -17,8 +17,6 @@ import { Button } from "@/components/ui/button";
 import { MainLayoutContext } from "@/common/presentation/layout";
 import { UserRole } from "@/features/user";
 import { useGetPetsByOwnerUserId, useGetPetsByVeterinaryUserId } from "@/features/pet/application/queries";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useParams } from "react-router-dom";
 import { routes } from "@/common/presentation/constants";
 import { usePetOptionsWithRegister } from "./hooks";
