@@ -16,6 +16,7 @@ import { UploadDocuments } from "./upload-documents";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { routes } from "@/common/presentation/constants";
+import { MedicalRecordBodyFindings } from "@/features/body-map/presentation/components";
 
 interface MedicalRecordCardToggleProps {
     medicalRecord: MedicalRecordEntity;
@@ -138,6 +139,16 @@ export const MedicalRecordCardToggle: React.FC<MedicalRecordCardToggleProps> = (
             </div>
             {/* EXPANDED CONTENT AREA */}
             <ExpandedContentAreaToggle medicalRecord={medicalRecord} isExpanded={isExpanded} />
+            {isExpanded && (
+                <div className="px-5 pb-5">
+                    <MedicalRecordBodyFindings
+                        medicalRecordId={medicalRecord.id}
+                        petId={medicalRecord.petId}
+                        isVeterinary={context?.user.role === UserRole.veterinary}
+                        enabled={isExpanded}
+                    />
+                </div>
+            )}
         </article>
     );
 };

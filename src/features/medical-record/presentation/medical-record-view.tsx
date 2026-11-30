@@ -10,8 +10,9 @@ import {
     RegisterPatientModal,
 } from "./components";
 import { ScheduleMedicalRecord } from "./schedule-medical-record";
-import { DatePicker, Error, Loading } from "@/common/presentation/components";
-import { Plus, ClipboardList, Star, Stethoscope, FileText } from "lucide-react";
+import { DatePicker, Error, Loading, PetSelector } from "@/common/presentation/components";
+import { Plus, ClipboardList, Star, Stethoscope, FileText, ScanEye } from "lucide-react";
+import { PetBodyMapTab } from "@/features/body-map/presentation/components";
 import { Button } from "@/components/ui/button";
 import { MainLayoutContext } from "@/common/presentation/layout";
 import { UserRole } from "@/features/user";
@@ -25,7 +26,7 @@ import { usePetOptionsWithRegister } from "./hooks";
 export const MedicalRecordView = () => {
     const { medicalRecordId } = useParams();
     const [showForm, setShowForm] = useState(false);
-    const [activeTab, setActiveTab] = useState<"records" | "background">("records");
+    const [activeTab, setActiveTab] = useState<"records" | "background" | "body-map">("records");
     const { user } = useAuth();
     const { user: userContext } = useContext(MainLayoutContext)!;
     const [historyVisual, setHistoryVisual] = useState(false);
@@ -53,7 +54,7 @@ export const MedicalRecordView = () => {
         handlePetCreated,
     } = usePetOptionsWithRegister({
         pets,
-        enableRegister: activeTab === "background" && context?.user.role === UserRole.veterinary,
+        enableRegister: (activeTab === "background" || activeTab === "body-map") && context?.user.role === UserRole.veterinary,
         onSelectPet: (petId) => setFilters(prev => ({ ...prev, petId })),
         refetchPets,
     });
@@ -132,18 +133,16 @@ export const MedicalRecordView = () => {
                 <button
                     type="button"
                     onClick={() => setActiveTab("records")}
-                    className={`flex items-center gap-2 pb-3 px-4 font-semibold text-sm transition-all border-b-2 cursor-pointer ${
-                        activeTab === "records"
-                            ? "border-main text-main dark:text-main"
-                            : "border-transparent text-text-3 hover:text-text-1 dark:hover:text-white"
-                    }`}
+                    className={`flex items-center gap-2 pb-3 px-4 font-semibold text-sm transition-all border-b-2 cursor-pointer ${activeTab === "records"
+                        ? "border-main text-main dark:text-main"
+                        : "border-transparent text-text-3 hover:text-text-1 dark:hover:text-white"
+                        }`}
                 >
                     <Stethoscope className="size-4" />
                     <span>Historial de Consultas</span>
                     {records && records.length > 0 && (
-                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                            activeTab === "records" ? "bg-main/10 text-main" : "bg-bg-1 dark:bg-bg-dark-3 text-text-3"
-                        }`}>
+                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${activeTab === "records" ? "bg-main/10 text-main" : "bg-bg-1 dark:bg-bg-dark-3 text-text-3"
+                            }`}>
                             {records.length}
                         </span>
                     )}
@@ -152,18 +151,34 @@ export const MedicalRecordView = () => {
                 <button
                     type="button"
                     onClick={() => setActiveTab("background")}
-                    className={`flex items-center gap-2 pb-3 px-4 font-semibold text-sm transition-all border-b-2 cursor-pointer ${
-                        activeTab === "background"
-                            ? "border-main text-main dark:text-main"
-                            : "border-transparent text-text-3 hover:text-text-1 dark:hover:text-white"
-                    }`}
+                    className={`flex items-center gap-2 pb-3 px-4 font-semibold text-sm transition-all border-b-2 cursor-pointer ${activeTab === "background"
+                        ? "border-main text-main dark:text-main"
+                        : "border-transparent text-text-3 hover:text-text-1 dark:hover:text-white"
+                        }`}
                 >
                     <FileText className="size-4" />
                     <span>Antecedentes y Reseña</span>
                     {selectedPet && (
-                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                            activeTab === "background" ? "bg-main/10 text-main" : "bg-bg-1 dark:bg-bg-dark-3 text-text-3"
-                        }`}>
+                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${activeTab === "background" ? "bg-main/10 text-main" : "bg-bg-1 dark:bg-bg-dark-3 text-text-3"
+                            }`}>
+                            {selectedPet.name}
+                        </span>
+                    )}
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => setActiveTab("body-map")}
+                    className={`flex items-center gap-2 pb-3 px-4 font-semibold text-sm transition-all border-b-2 cursor-pointer ${activeTab === "body-map"
+                        ? "border-main text-main dark:text-main"
+                        : "border-transparent text-text-3 hover:text-text-1 dark:hover:text-white"
+                        }`}
+                >
+                    <ScanEye className="size-4" />
+                    <span>Mapa Corporal</span>
+                    {selectedPet && (
+                        <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${activeTab === "body-map" ? "bg-main/10 text-main" : "bg-bg-1 dark:bg-bg-dark-3 text-text-3"
+                            }`}>
                             {selectedPet.name}
                         </span>
                     )}
@@ -178,63 +193,7 @@ export const MedicalRecordView = () => {
 
             {/* Pet selector & filters */}
             <div className="flex flex-col md:flex-row md:items-center gap-3">
-                <Select
-                    key={filters.petId || ""}
-                    value={filters.petId ?? ""}
-                    onValueChange={(value) => handlePetSelect(value)}
-                >
-                    <SelectTrigger className="w-full">
-                        {selectedPet ? (
-                            <div className="flex items-center gap-2">
-                                <Avatar className="h-6 w-6">
-                                    <AvatarImage src={selectedPet.image} />
-                                    <AvatarFallback>
-                                        {selectedPet.name.charAt(0)}
-                                    </AvatarFallback>
-                                </Avatar>
-
-                                <span>{selectedPet.name}</span>
-                            </div>
-                        ) : (
-                            <SelectValue placeholder="Selecciona una mascota" />
-                        )}
-                    </SelectTrigger>
-
-                    <SelectContent>
-                        {isLoadingPets ? (
-                            <div className="flex items-center justify-center p-2">
-                                <Loading />
-                            </div>
-                        ) : (
-                            petsOptions.map((opt) => (
-                                <SelectItem
-                                    key={opt.value}
-                                    value={opt.value}
-                                >
-                                    {opt.value === "-1" ? (
-                                        <div className="flex items-center gap-2 w-full text-main font-medium py-0.5">
-                                            <div className="size-6 rounded-full bg-main/10 flex items-center justify-center text-main shrink-0">
-                                                <Plus className="size-3.5" />
-                                            </div>
-                                            <span>{opt.label}</span>
-                                        </div>
-                                    ) : (
-                                        <div className="flex items-center gap-2">
-                                            <Avatar className="h-7 w-7">
-                                                <AvatarImage src={opt.image} />
-                                                <AvatarFallback>
-                                                    {opt.label.charAt(0)}
-                                                </AvatarFallback>
-                                            </Avatar>
-
-                                            <span>{opt.label}</span>
-                                        </div>
-                                    )}
-                                </SelectItem>
-                            ))
-                        )}
-                    </SelectContent>
-                </Select>
+                <PetSelector required={false} label="" isLoadingPets={isLoadingPets} petsOptions={petsOptions} onChange={handlePetSelect} value={selectedPet?.id} />
 
                 {activeTab === "records" && (
                     <>
@@ -264,6 +223,11 @@ export const MedicalRecordView = () => {
             {/* Content Tab Switching */}
             {activeTab === "background" ? (
                 <PetBackgroundTab
+                    pet={selectedPet}
+                    isVeterinary={context?.user.role === UserRole.veterinary}
+                />
+            ) : activeTab === "body-map" ? (
+                <PetBodyMapTab
                     pet={selectedPet}
                     isVeterinary={context?.user.role === UserRole.veterinary}
                 />
