@@ -44,7 +44,7 @@ export const SignUp = () => {
                             required: 'El nombre es requerido',
                             minLength: { value: 3, message: 'El nombre debe tener al menos 3 caracteres' }
                         })}
-                        className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                        className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                         type="text"
                         placeholder="Nombre completo"
                     />
@@ -58,7 +58,7 @@ export const SignUp = () => {
                             required: 'El correo electrónico es requerido',
                             pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Dirección de correo electrónico inválida' }
                         })}
-                        className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                        className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                         type="email"
                         placeholder="Correo electrónico"
                     />
@@ -73,7 +73,7 @@ export const SignUp = () => {
                                 required: 'La contraseña es requerida',
                                 minLength: { value: 6, message: 'Mínimo 6 caracteres' }
                             })}
-                            className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                            className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                             type="password"
                             placeholder="Contraseña"
                         />
@@ -87,7 +87,7 @@ export const SignUp = () => {
                                 minLength: { value: 6, message: 'Mínimo 6 caracteres' },
                                 validate: (value) => value === getValues('password') || 'Las contraseñas no coinciden'
                             })}
-                            className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                            className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                             placeholder="Confirmar"
                         />
                         {errors.passwordConfirm && <span className="text-xs text-red-500 px-1">{errors.passwordConfirm.message}</span>}
@@ -122,7 +122,7 @@ export const SignUp = () => {
                 <Button
                     type="submit"
                     disabled={isPending}
-                    className="h-12 mt-2 w-full cursor-pointer bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white rounded-xl shadow-lg shadow-orange-200 dark:shadow-none transition-all duration-300 text-base font-semibold"
+                    className="h-12 mt-2 w-full cursor-pointer bg-main hover:bg-main-hover disabled:opacity-50 text-white rounded-xl shadow-lg shadow-main/25 dark:shadow-none transition-all duration-300 text-base font-semibold"
                 >
                     {isPending ? <Spinner className="size-4 text-white" /> : 'Crear Cuenta'}
                 </Button>

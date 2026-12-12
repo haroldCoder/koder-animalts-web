@@ -176,7 +176,7 @@ export const StoryTimelineView: React.FC<StoryTimelineViewProps> = ({ chapters }
             />
 
             {/* HINT BANNER */}
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-orange-50/60 dark:bg-main/10 border border-main/20 text-xs text-text-2 dark:text-gray-300">
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-main-light/70 dark:bg-main/10 border border-main/20 text-xs text-text-2 dark:text-gray-300">
                 <div className="flex items-center gap-2">
                     <MousePointerClick className="w-4 h-4 text-main shrink-0 animate-bounce" />
                     <span>
@@ -198,9 +198,9 @@ export const StoryTimelineView: React.FC<StoryTimelineViewProps> = ({ chapters }
                 >
                     <defs>
                         <linearGradient id="snake-main-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#ff6a2b" />
+                            <stop offset="0%" stopColor="#38a9d6" />
                             <stop offset="50%" stopColor="#ff864f" />
-                            <stop offset="100%" stopColor="#ea4d15" />
+                            <stop offset="100%" stopColor="#1b81a8" />
                         </linearGradient>
                     </defs>
 
@@ -209,7 +209,7 @@ export const StoryTimelineView: React.FC<StoryTimelineViewProps> = ({ chapters }
                         <path
                             d={pathD}
                             fill="none"
-                            stroke="#ff6a2b"
+                            stroke="#299cc7"
                             strokeWidth="8"
                             strokeOpacity="0.15"
                             strokeLinecap="round"

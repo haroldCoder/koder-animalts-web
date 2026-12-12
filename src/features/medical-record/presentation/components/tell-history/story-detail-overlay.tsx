@@ -102,7 +102,7 @@ export const StoryDetailOverlay: React.FC<StoryDetailOverlayProps> = ({
         <Overlay isOpen={isOpen} onClose={onClose} className="p-4 w-full max-w-2xl max-h-[92vh] flex flex-col">
             <div className="w-full bg-white dark:bg-bg-dark-2 rounded-3xl border border-border-1 dark:border-border/10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
                 {/* HEADER */}
-                <div className="flex items-center justify-between p-5 border-b border-border-1/60 dark:border-border/10 bg-gradient-to-r from-orange-50/50 via-white to-transparent dark:from-main/10 dark:via-bg-dark-2 dark:to-transparent shrink-0">
+                <div className="flex items-center justify-between p-5 border-b border-border-1/60 dark:border-border/10 bg-gradient-to-r from-main-light/70 via-white to-transparent dark:from-main/10 dark:via-bg-dark-2 dark:to-transparent shrink-0">
                     <div className="flex items-center gap-3">
                         <Avatar className="w-12 h-12 border-2 border-main shadow-xs">
                             <AvatarImage src={chapter.petPhoto} alt={chapter.petName} className="object-cover" />

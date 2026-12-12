@@ -21,7 +21,7 @@ export const CameraPreview = ({
                     className="w-full h-full object-contain"
                 />
                 <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-md flex items-center gap-1.5 border border-white/10">
-                    <Sparkles className="size-3.5 text-amber-400" />
+                    <Sparkles className="size-3.5 text-brand-mint" />
                     <span>Vista previa capturada</span>
                 </div>
             </div>

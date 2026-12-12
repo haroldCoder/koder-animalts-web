@@ -29,7 +29,7 @@ export const NavMenu = () => {
                                     className={cn(
                                         "flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 lg:py-2.5 rounded-xl lg:rounded-md text-[10px] lg:text-sm font-medium transition-all lg:transition-colors min-w-[64px] lg:min-w-0 shrink-0",
                                         isActive
-                                            ? "text-amber-600 bg-amber-50 dark:bg-amber-500/20 lg:bg-amber-100 lg:text-amber-700 dark:text-amber-500 shadow-sm lg:shadow-none scale-105 lg:scale-100"
+                                            ? "text-main bg-main-light dark:bg-main/20 lg:bg-main-light lg:text-brand-navy dark:text-brand-mint shadow-sm lg:shadow-none scale-105 lg:scale-100"
                                             : "text-muted-foreground hover:bg-muted/60 lg:hover:bg-muted hover:text-foreground hover:scale-105 lg:hover:scale-100"
                                     )}
                                 >

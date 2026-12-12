@@ -42,7 +42,7 @@ export const StoryOverviewCard: React.FC<StoryOverviewCardProps> = ({
     const latestChapter = useMemo(() => chapters[chapters.length - 1], [chapters]);
 
     return (
-        <section aria-label="Resumen del viaje de salud" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-white via-white to-orange-50/40 dark:from-bg-dark-2 dark:via-bg-dark-2 dark:to-main/5 border border-border-1/80 dark:border-border/10 p-6 md:p-8 shadow-sm">
+        <section aria-label="Resumen del viaje de salud" className="relative overflow-hidden rounded-3xl bg-linear-to-br from-white via-white to-main-light/60 dark:from-bg-dark-2 dark:via-bg-dark-2 dark:to-main/5 border border-border-1/80 dark:border-border/10 p-6 md:p-8 shadow-sm">
             {/* Background subtle badge decorative */}
             <div className="absolute top-0 right-0 translate-x-8 -translate-y-8 w-48 h-48 bg-main/5 dark:bg-main/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -74,7 +74,7 @@ export const StoryOverviewCard: React.FC<StoryOverviewCardProps> = ({
                 {/* Right side stats pill */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full md:w-auto shrink-0">
                     <div className="p-3.5 rounded-2xl bg-white dark:bg-bg-dark-3/30 border border-border-1 dark:border-border/10 shadow-xs flex flex-col items-center justify-center text-center">
-                        <div className="p-2 rounded-xl bg-orange-100 dark:bg-main/15 text-main mb-1.5">
+                        <div className="p-2 rounded-xl bg-main-light dark:bg-main/15 text-main mb-1.5">
                             <Activity className="w-4 h-4" />
                         </div>
                         <span className="text-xl font-black text-text-1 dark:text-white leading-none">{totalVisits}</span>

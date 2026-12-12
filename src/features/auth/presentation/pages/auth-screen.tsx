@@ -9,11 +9,11 @@ export const AuthScreen = () => {
     const [view, setView] = useState<"login" | "register">("login");
 
     return (
-        <div className="flex min-h-[100dvh] bg-amber-500 w-full items-center justify-center p-4 bg-gradient-to-br from-orange-50 via-white to-amber-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
-            <div className="w-full max-w-[480px] bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border border-white/50 dark:border-white/10 shadow-2xl rounded-[2rem] p-6 sm:p-8 transition-all duration-500 hover:shadow-orange-500/10">
+        <div className="flex min-h-[100dvh] w-full items-center justify-center p-4 bg-koderpets-hero">
+            <div className="w-full max-w-[480px] bg-white/80 dark:bg-brand-navy/85 backdrop-blur-2xl border border-white/60 dark:border-brand-cyan/20 shadow-2xl rounded-[2rem] p-6 sm:p-8 transition-all duration-500 hover:shadow-brand-cyan/15">
 
                 <div className="flex flex-col items-center mb-8">
-                    <div className="h-12 w-12 bg-gradient-to-tr from-orange-500 to-amber-400 rounded-2xl shadow-lg flex items-center justify-center mb-4">
+                    <div className="h-12 w-12 bg-gradient-to-tr from-brand-navy via-brand-teal to-brand-cyan rounded-2xl shadow-lg flex items-center justify-center mb-4">
                         <User2Icon className="text-white" />
                     </div>
                     <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">Bienvenido</h1>
@@ -25,14 +25,14 @@ export const AuthScreen = () => {
                         <TabsTrigger
                             onClick={() => setView("login")}
                             value="login"
-                            className="rounded-lg text-sm font-medium transition-all duration-300 data-[state=active]:bg-white dark:data-[state=active]:bg-slate-950 data-[state=active]:text-orange-500 dark:data-[state=active]:text-orange-400 data-[state=active]:shadow-sm py-2.5"
+                            className="rounded-lg text-sm font-medium transition-all duration-300 data-[state=active]:bg-white dark:data-[state=active]:bg-bg-dark-2 data-[state=active]:text-main dark:data-[state=active]:text-brand-mint data-[state=active]:shadow-sm py-2.5"
                         >
                             Iniciar Sesión
                         </TabsTrigger>
                         <TabsTrigger
                             onClick={() => setView("register")}
                             value="register"
-                            className="rounded-lg text-sm font-medium transition-all duration-300 data-[state=active]:bg-white dark:data-[state=active]:bg-slate-950 data-[state=active]:text-orange-500 dark:data-[state=active]:text-orange-400 data-[state=active]:shadow-sm py-2.5"
+                            className="rounded-lg text-sm font-medium transition-all duration-300 data-[state=active]:bg-white dark:data-[state=active]:bg-bg-dark-2 data-[state=active]:text-main dark:data-[state=active]:text-brand-mint data-[state=active]:shadow-sm py-2.5"
                         >
                             Registro
                         </TabsTrigger>

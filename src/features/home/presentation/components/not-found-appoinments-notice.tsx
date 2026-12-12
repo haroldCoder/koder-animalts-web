@@ -47,7 +47,7 @@ export const NotFoundAppoinmentsNotice = ({
             <PawPrint className="pointer-events-none absolute top-4 right-5 w-12 h-12 text-main/5 -rotate-12 select-none" />
             <PawPrint className="pointer-events-none absolute bottom-4 left-5 w-10 h-10 text-main/5 rotate-12 select-none" />
 
-            <div className="relative mx-auto mb-4 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-main/20 via-main/10 to-orange-100 shadow-inner border border-main/20 text-main group transition-transform duration-300 hover:scale-105">
+            <div className="relative mx-auto mb-4 flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-main/20 via-main/10 to-main-light shadow-inner border border-main/20 text-main group transition-transform duration-300 hover:scale-105">
                 <CalendarCheck2 className="h-8 w-8 sm:h-10 sm:w-10 text-main transition-transform duration-300 group-hover:scale-110" />
 
                 <span className="absolute -top-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm ring-2 ring-white dark:ring-card">

@@ -40,7 +40,7 @@ export const Login = () => {
                                 message: 'Dirección de correo electrónico inválida'
                             }
                         })}
-                        className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                        className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                         type="email"
                         placeholder="Correo electrónico"
                     />
@@ -58,7 +58,7 @@ export const Login = () => {
                                 message: 'La contraseña debe tener al menos 6 caracteres'
                             }
                         })}
-                        className="h-12 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 focus-visible:ring-orange-500 rounded-xl transition-all"
+                        className="h-12 bg-bg-1 dark:bg-bg-dark-2 border-border-1 dark:border-brand-cyan/20 focus-visible:ring-main rounded-xl transition-all"
                         type="password"
                         placeholder="Contraseña"
                     />
@@ -78,13 +78,13 @@ export const Login = () => {
                 )}
 
                 <div className="flex justify-end">
-                    <a href="#" className="text-sm font-medium text-orange-600 hover:text-orange-500 dark:text-orange-400 transition-colors">¿Olvidaste tu contraseña?</a>
+                    <a href="#" className="text-sm font-medium text-main hover:text-main-hover dark:text-brand-mint transition-colors">¿Olvidaste tu contraseña?</a>
                 </div>
 
                 <Button
                     disabled={isPending}
                     type="submit"
-                    className="h-12 mt-2 w-full cursor-pointer bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white rounded-xl shadow-lg shadow-orange-200 dark:shadow-none transition-all duration-300 text-base font-semibold"
+                    className="h-12 mt-2 w-full cursor-pointer bg-main hover:bg-main-hover disabled:opacity-50 text-white rounded-xl shadow-lg shadow-main/25 dark:shadow-none transition-all duration-300 text-base font-semibold"
                 >
                     {isPending ? <Spinner className="size-4 text-white" /> : 'Iniciar Sesión'}
                 </Button>

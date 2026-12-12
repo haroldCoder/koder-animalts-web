@@ -17,7 +17,7 @@ export const StoryChapterBanner: React.FC<StoryChapterBannerProps> = ({
     timeAgo,
 }) => {
     return (
-        <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-orange-100/70 via-orange-50/40 to-white dark:from-main/20 dark:via-bg-dark-3/30 dark:to-bg-dark-2 border border-main/30 shadow-xs animate-in fade-in zoom-in-95 duration-400">
+        <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-main-light via-main-light/50 to-white dark:from-main/20 dark:via-bg-dark-3/30 dark:to-bg-dark-2 border border-main/30 shadow-xs animate-in fade-in zoom-in-95 duration-400">
             <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-main text-white shadow-xs">
                     <Sparkles className="w-4 h-4" />

@@ -47,9 +47,9 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
                 <div
                     className="cursor-pointer flex gap-1 items-start"
                 >
-                    <Avatar className="w-32 ml-5 h-32 border-2 border-amber-500/20 transition-all duration-300">
+                    <Avatar className="w-32 ml-5 h-32 border-2 border-main/25 transition-all duration-300">
                         <AvatarImage src={displayImage ?? ""} className="object-cover" />
-                        <AvatarFallback className="bg-amber-500/10 text-amber-500 text-2xl font-bold">
+                        <AvatarFallback className="bg-main/10 text-main text-2xl font-bold">
                             {pet.name.charAt(0)}
                         </AvatarFallback>
                     </Avatar>
@@ -57,7 +57,7 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
                     {/* Hover AI symbol indicator */}
                     {pet.iaImage && (
                         <div onClick={() => setIsClicked(!isClicked)} className={cn(
-                            " bg-amber-500 hover:bg-main-hover translate-y-2 text-white rounded-full p-1.5 shadow-md",
+                            " bg-main hover:bg-main-hover translate-y-2 text-white rounded-full p-1.5 shadow-md",
                         )}>
                             <Sparkles className="w-6 h-6" />
                         </div>
@@ -66,7 +66,7 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
 
                 <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-start">
-                        <h2 className="text-2xl font-bold truncate text-amber-600">{pet.name}</h2>
+                        <h2 className="text-2xl font-bold truncate text-main">{pet.name}</h2>
                         {!pet.isActive && (
                             <span className="bg-red-100 text-red-600 text-xs px-2 py-1 rounded-full font-medium">
                                 Inactivo
@@ -77,7 +77,7 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
                 </div>
             </div>
 
-            <ScrollArea className="flex-1 h-40" thumbClassName="bg-amber-500">
+            <ScrollArea className="flex-1 h-40" thumbClassName="bg-main">
                 {/* Content / Attributes */}
                 <div className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-y-4 gap-x-2 text-sm">
                     {pet.gender && (
@@ -119,7 +119,7 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
                                 <Syringe className="w-4 h-4 text-muted-foreground shrink-0" />
                                 {
                                     isOpenTransfer ? (
-                                        <div className="w-full animate-in fade-in zoom-in-95 duration-300 ease-out border border-amber-500/50 rounded-md shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                                        <div className="w-full animate-in fade-in zoom-in-95 duration-300 ease-out border border-main/50 rounded-md shadow-[0_0_15px_rgba(41,156,199,0.2)]">
                                             <ClinicSelector
                                                 clinicsOptions={clinicOptions}
                                                 onChange={switchClinicPet}
@@ -162,7 +162,7 @@ export const CardMainPet = ({ pet, clinicOptions, isLoadingClinics }: Props) => 
                             <Camera className="w-4 h-4 shrink-0" />
                             Galería
                         </h3>
-                        <ScrollArea className="h-48 rounded-md border p-2" thumbClassName="bg-amber-500">
+                        <ScrollArea className="h-48 rounded-md border p-2" thumbClassName="bg-main">
                             <div className="grid grid-cols-3 gap-4 pr-3">
                                 {pet.images.map((img, idx) => (
                                     <img

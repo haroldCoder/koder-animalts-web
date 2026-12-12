@@ -59,7 +59,7 @@ export const SignupImageField = ({
 
             <div>
                 <label className="text-sm font-medium flex items-center gap-1.5 text-foreground">
-                    <User className="size-4 text-orange-500" />
+                    <User className="size-4 text-main" />
                     Foto de Perfil
                     <span className="text-red-500">*</span>
                 </label>
@@ -70,14 +70,14 @@ export const SignupImageField = ({
 
             {hasImage && value ? (
                 /* Preview card */
-                <div className="relative flex flex-col sm:flex-row items-center gap-4 p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-orange-50/30 dark:bg-orange-950/10">
-                    <div className="relative size-20 rounded-xl overflow-hidden border border-orange-200 dark:border-orange-900 shadow-xs shrink-0 bg-black/5">
+                <div className="relative flex flex-col sm:flex-row items-center gap-4 p-4 border border-border-1 dark:border-brand-cyan/20 rounded-xl bg-main-light/60 dark:bg-main/10">
+                    <div className="relative size-20 rounded-xl overflow-hidden border border-main/30 shadow-xs shrink-0 bg-black/5">
                         <img
                             src={previewUrl!}
                             alt="Foto de perfil"
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute bottom-1 right-1 p-0.5 bg-orange-500 text-white rounded-full shadow">
+                        <div className="absolute bottom-1 right-1 p-0.5 bg-main text-white rounded-full shadow">
                             <CheckCircle2 className="size-3" />
                         </div>
                     </div>
@@ -89,7 +89,7 @@ export const SignupImageField = ({
                         <p className="text-xs text-muted-foreground">
                             Tamaño: {formatFileSize(value.size)}
                         </p>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-950/40 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-main dark:text-brand-mint bg-main-light dark:bg-main/20 px-2 py-0.5 rounded-full">
                             <Sparkles className="size-3" /> Foto seleccionada
                         </span>
                     </div>
@@ -100,9 +100,9 @@ export const SignupImageField = ({
                             variant="outline"
                             size="sm"
                             onClick={() => setIsCameraOpen(true)}
-                            className="gap-1.5 flex-1 py-3 lg:py-2 sm:flex-none text-xs h-8 border-orange-200 dark:border-orange-800 hover:bg-orange-50 dark:hover:bg-orange-950/30"
+                            className="gap-1.5 flex-1 py-3 lg:py-2 sm:flex-none text-xs h-8 border-main/30 hover:bg-main-light dark:hover:bg-main/15"
                         >
-                            <Camera className="size-3.5 text-orange-500" />
+                            <Camera className="size-3.5 text-main" />
                             Tomar con cámara
                         </Button>
                         <Button
@@ -136,12 +136,12 @@ export const SignupImageField = ({
                         onDragOver={handleDragOver}
                         onDragLeave={handleDragLeave}
                         onDrop={handleDrop}
-                        className={`group relative flex flex-col items-center justify-center p-5 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center focus-within:ring-2 focus-within:ring-orange-500 ${isDragging
-                            ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/20 scale-[1.01]'
-                            : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 hover:border-orange-400 hover:bg-orange-50/30 dark:hover:bg-orange-950/10'
+                        className={`group relative flex flex-col items-center justify-center p-5 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center focus-within:ring-2 focus-within:ring-main ${isDragging
+                            ? 'border-main bg-main-light dark:bg-main/15 scale-[1.01]'
+                            : 'border-border-1 dark:border-brand-cyan/20 bg-bg-1 dark:bg-bg-dark-2 hover:border-main hover:bg-main-light/50 dark:hover:bg-main/10'
                             } ${error ? 'border-red-400 bg-red-50/50 dark:bg-red-950/10' : ''}`}
                     >
-                        <div className="p-2.5 bg-orange-100 dark:bg-orange-950/50 text-orange-500 rounded-full mb-2 group-hover:scale-110 transition-transform">
+                        <div className="p-2.5 bg-main-light dark:bg-main/20 text-main rounded-full mb-2 group-hover:scale-110 transition-transform">
                             <Upload className="size-5" />
                         </div>
                         <p className="text-xs font-semibold text-foreground">
@@ -158,10 +158,10 @@ export const SignupImageField = ({
                     {/* Option B: Take photo with camera */}
                     <div
                         onClick={() => setIsCameraOpen(true)}
-                        className={`group relative flex flex-col items-center justify-center p-5 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center focus-within:ring-2 focus-within:ring-orange-500 border-orange-300 dark:border-orange-800/60 bg-orange-50/40 dark:bg-orange-950/15 hover:border-orange-500 hover:bg-orange-50/70 dark:hover:bg-orange-950/30 ${error ? 'border-red-400' : ''
+                        className={`group relative flex flex-col items-center justify-center p-5 border-2 border-dashed rounded-xl cursor-pointer transition-all text-center focus-within:ring-2 focus-within:ring-main border-main/30 bg-main-light/50 dark:bg-main/10 hover:border-main hover:bg-main-light dark:hover:bg-main/20 ${error ? 'border-red-400' : ''
                             }`}
                     >
-                        <div className="p-2.5 bg-orange-500 text-white rounded-full mb-2 group-hover:scale-110 transition-transform shadow-xs">
+                        <div className="p-2.5 bg-main text-white rounded-full mb-2 group-hover:scale-110 transition-transform shadow-xs">
                             <Camera className="size-5" />
                         </div>
                         <p className="text-xs font-semibold text-foreground">
@@ -170,7 +170,7 @@ export const SignupImageField = ({
                         <p className="text-[11px] text-muted-foreground mt-0.5">
                             Cámara integrada o periféricos USB
                         </p>
-                        <span className="text-[10px] font-medium text-orange-600 dark:text-orange-400 mt-1 flex items-center gap-1">
+                        <span className="text-[10px] font-medium text-main dark:text-brand-mint mt-1 flex items-center gap-1">
                             <span className="size-1.5 rounded-full bg-emerald-500 animate-ping" />
                             Detección automática
                         </span>
